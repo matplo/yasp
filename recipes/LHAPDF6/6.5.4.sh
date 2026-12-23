@@ -1,15 +1,18 @@
 #!/bin/bash
 cd {{workdir}}
 version=6.5.4
-url=https://lhapdf.hepforge.org/downloads/?f=LHAPDF-{{version}}.tar.gz
+#url=https://lhapdf.hepforge.org/downloads/?f=LHAPDF-{{version}}.tar.gz
+url=https://gitlab.com/hepcedar/lhapdf/-/archive/lhapdf-{{version}}/lhapdf-{{version}}.tar.gz
 local_file={{workdir}}/LHAPDF-{{version}}.tar.gz
 {{yasp}} --download {{url}} --output {{local_file}}
-tar zxvf {{local_file}}
 srcdir={{workdir}}/LHAPDF-{{version}}
+mkdir {{srcdir}}
+tar zxvf {{local_file}} -C {{srcdir}} --strip-components 1
 
 # cd {{builddir}}
 # {{srcdir}}/configure --prefix={{prefix}} ${other_opts} && make -j {{n_cores}} && make install
 cd {{srcdir}}
+autoreconf -fi
 ./configure --prefix={{prefix}} ${other_opts} --with-python-sys-prefix && make -j {{n_cores}} && make install
 
 excode=$?
